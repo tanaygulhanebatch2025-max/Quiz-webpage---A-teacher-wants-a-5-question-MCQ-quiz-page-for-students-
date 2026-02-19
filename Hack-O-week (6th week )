@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Decorative Quiz Page</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            width: 65%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 8px 0;
+            padding: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        label.correct {
+            background-color: rgba(0, 255, 0, 0.4);
+        }
+
+        label.wrong {
+            background-color: rgba(255, 0, 0, 0.4);
+        }
+
+        button {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            background: linear-gradient(to right, #ff512f, #dd2476);
+            color: white;
+        }
+
+        #result {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>✨ General Knowledge Quiz ✨</h1>
+
+    <form id="quizForm">
+
+        <div class="question" id="q1">
+            <h3>1. What is the capital of India?</h3>
+            <label><input type="radio" name="q1" value="a"> Mumbai</label>
+            <label><input type="radio" name="q1" value="b"> New Delhi</label>
+            <label><input type="radio" name="q1" value="c"> Kolkata</label>
+            <label><input type="radio" name="q1" value="d"> Chennai</label>
+        </div>
+
+        <div class="question" id="q2">
+            <h3>2. Which language is used for styling web pages?</h3>
+            <label><input type="radio" name="q2" value="a"> HTML</label>
+            <label><input type="radio" name="q2" value="b"> CSS</label>
+            <label><input type="radio" name="q2" value="c"> Python</label>
+            <label><input type="radio" name="q2" value="d"> Java</label>
+        </div>
+
+        <div class="question" id="q3">
+            <h3>3. Who is known as the Father of Computers?</h3>
+            <label><input type="radio" name="q3" value="a"> Charles Babbage</label>
+            <label><input type="radio" name="q3" value="b"> Alan Turing</label>
+            <label><input type="radio" name="q3" value="c"> Elon Musk</label>
+            <label><input type="radio" name="q3" value="d"> Steve Jobs</label>
+        </div>
+
+        <div class="question" id="q4">
+            <h3>4. Which planet is called the Red Planet?</h3>
+            <label><input type="radio" name="q4" value="a"> Earth</label>
+            <label><input type="radio" name="q4" value="b"> Mars</label>
+            <label><input type="radio" name="q4" value="c"> Jupiter</label>
+            <label><input type="radio" name="q4" value="d"> Venus</label>
+        </div>
+
+        <div class="question" id="q5">
+            <h3>5. What does CPU stand for?</h3>
+            <label><input type="radio" name="q5" value="a"> Central Process Unit</label>
+            <label><input type="radio" name="q5" value="b"> Central Processing Unit</label>
+            <label><input type="radio" name="q5" value="c"> Computer Processing Unit</label>
+            <label><input type="radio" name="q5" value="d"> Central Power Unit</label>
+        </div>
+
+        <button type="button" onclick="checkAnswers()">Submit Quiz</button>
+        <div id="result"></div>
+
+    </form>
+</div>
+
+<script>
+function checkAnswers() {
+
+    const answers = {
+        q1: "b",
+        q2: "b",
+        q3: "a",
+        q4: "b",
+        q5: "b"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+
+        const options = document.querySelectorAll('input[name="' + question + '"]');
+        options.forEach(option => {
+
+            const label = option.parentElement;
+
+            if (option.value === answers[question]) {
+                label.classList.add("correct");
+            }
+
+            if (option.checked && option.value !== answers[question]) {
+                label.classList.add("wrong");
+            }
+
+            if (option.checked && option.value === answers[question]) {
+                score++;
+            }
+
+            option.disabled = true; // lock answers after submit
+        });
+    }
+
+    document.getElementById("result").innerHTML =
+        "Your Score: " + score + " / 5";
+}
+</script>
+
+</body>
+</html>
